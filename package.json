@@ -1,0 +1,23 @@
+{
+  "name": "e3",
+  "version": "0.1.0",
+  "description": "Standalone agent-driven exploratory E2E testing & MCP framework for Exact apps (macOS, Web, Linux, iOS, Android).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "e3": "./bin/e3.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./providers": "./src/providers.mjs",
+    "./explore": "./src/explore.mjs",
+    "./mcp": "./src/mcp.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "doctor": "node ./bin/e3.mjs doctor"
+  }
+}
