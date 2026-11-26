@@ -4,10 +4,17 @@
  * same tool interface as local macOS/Web sessions.
  */
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
+
+function resolveUserPath(p) {
+	if (!p) return undefined;
+	if (p === "~") return homedir();
+	if (p.startsWith("~/")) return join(homedir(), p.slice(2));
+	return resolve(p);
+}
 
 let session = null;
 let openFn = null;
@@ -27,17 +34,19 @@ async function handle(req) {
 			return reply({ id, ok: true, result: { pong: true, platform: process.platform } });
 		}
 		if (cmd === "open") {
-			const exactDir = resolve(params.exactDir);
+			const exactDir = resolveUserPath(params.exactDir);
 			const sessionMod = await import(pathToFileURL(join(exactDir, "scripts", "agent-session.mjs")).href);
 			const checkMod = await import(pathToFileURL(join(exactDir, "scripts", "agent-check.mjs")).href);
 			openFn = sessionMod.open;
 			checkOpFn = checkMod.checkOp;
 			shotDir = mkdtempSync(join(tmpdir(), "e3-remote-"));
+			const appDir = resolveUserPath(params.appDir);
+			if (appDir) process.env.EXACT_APP_DIR = appDir;
 			openOpts = {
 				host: params.host,
-				app: params.appDir ? resolve(params.appDir) : undefined,
+				app: appDir,
 				url: params.url,
-				webDist: params.webDist ? resolve(params.webDist) : undefined,
+				webDist: params.webDist ? resolveUserPath(params.webDist) : undefined,
 				size: params.size,
 				storage: params.storage,
 				env: params.env,
