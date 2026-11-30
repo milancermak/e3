@@ -1,5 +1,7 @@
 # e3 — Exact Exploratory E2E & MCP Framework
 
+[![CI](https://github.com/milancermak/e3/actions/workflows/ci.yml/badge.svg)](https://github.com/milancermak/e3/actions/workflows/ci.yml)
+
 Zero-dependency, pure-ESM agent-driven exploratory QA and MCP framework built directly on [Exact](https://github.com/expo/exact)'s cross-platform `open()` session (`web`, `macos`, `linux`, `ios`, `android`).
 
 ## Why `e3`?
